@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Budget Calculator App</h1>
+        </header>
+
+        <div class="input-section">
+            <label for="amount">Enter Amount that you want to Manage</label>
+            <input type="number" id="amount" placeholder="15000" value="15000">
+        </div>
+
+        <div class="percentage-section">
+            <h3>How would you like to divide your money?</h3>
+            <div class="percentage-inputs">
+                <div class="input-group">
+                    <label for="roomRent">Room Rent(%)</label>
+                    <input type="number" id="roomRent" placeholder="35" value="35">
+                </div>
+                <div class="input-group">
+                    <label for="accessories">Accessories(%)</label>
+                    <input type="number" id="accessories" placeholder="15" value="15">
+                </div>
+                <div class="input-group">
+                    <label for="emergency">Emergency(%)</label>
+                    <input type="number" id="emergency" placeholder="20" value="20">
+                </div>
+                <div class="input-group">
+                    <label for="saving">Saving(%)</label>
+                    <input type="number" id="saving" placeholder="30" value="30">
+                </div>
+            </div>
+        </div>
+
+        <div class="button-section">
+            <button id="evaluateBtn">Evaluate My Money</button>
+        </div>
+
+        <div class="results-section">
+            <div class="result-card room-rent">
+                <h3>Room Rent</h3>
+                <p id="roomRentResult">Rs.0.00</p>
+            </div>
+            <div class="result-card accessories">
+                <h3>Accessories</h3>
+                <p id="accessoriesResult">Rs.0.00</p>
+            </div>
+            <div class="result-card emergency">
+                <h3>Emergency</h3>
+                <p id="emergencyResult">Rs.0.00</p>
+            </div>
+            <div class="result-card saving">
+                <h3>Saving</h3>
+                <p id="savingResult">Rs.0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Function to calculate budget
+            function calculateBudget() {
+                // Get the amount value
+                var amount = parseFloat($('#amount').val());
+                
+                // Get percentage values
+                var roomRentPercent = parseFloat($('#roomRent').val());
+                var accessoriesPercent = parseFloat($('#accessories').val());
+                var emergencyPercent = parseFloat($('#emergency').val());
+                var savingPercent = parseFloat($('#saving').val());
+                
+                // Validate inputs
+                if (isNaN(amount) || amount <= 0) {
+                    alert('Please enter a valid amount!');
+                    return;
+                }
+                
+                if (isNaN(roomRentPercent) || isNaN(accessoriesPercent) || 
+                    isNaN(emergencyPercent) || isNaN(savingPercent)) {
+                    alert('Please enter valid percentage values!');
+                    return;
+                }
+                
+                // Check if percentages are non-negative
+                if (roomRentPercent < 0 || accessoriesPercent < 0 || 
+                    emergencyPercent < 0 || savingPercent < 0) {
+                    alert('Percentage values cannot be negative!');
+                    return;
+                }
+                
+                // Calculate total percentage
+                var totalPercent = roomRentPercent + accessoriesPercent + 
+                                   emergencyPercent + savingPercent;
+                
+                // Check if percentages add up to 100%
+                if (totalPercent !== 100) {
+                    alert('Error: The total percentage must equal 100%!\n\nCurrent total: ' + 
+                          totalPercent + '%\n\nPlease adjust the percentages so they add up to 100%.');
+                    return;
+                }
+                
+                // Calculate individual amounts
+                var roomRentAmount = (amount * roomRentPercent) / 100;
+                var accessoriesAmount = (amount * accessoriesPercent) / 100;
+                var emergencyAmount = (amount * emergencyPercent) / 100;
+                var savingAmount = (amount * savingPercent) / 100;
+                
+                // Display results with animation
+                $('#roomRentResult').fadeOut(200, function() {
+                    $(this).text('Rs.' + roomRentAmount.toFixed(2)).fadeIn(400);
+                });
+                
+                $('#accessoriesResult').fadeOut(200, function() {
+                    $(this).text('Rs.' + accessoriesAmount.toFixed(2)).fadeIn(400);
+                });
+                
+                $('#emergencyResult').fadeOut(200, function() {
+                    $(this).text('Rs.' + emergencyAmount.toFixed(2)).fadeIn(400);
+                });
+                
+                $('#savingResult').fadeOut(200, function() {
+                    $(this).text('Rs.' + savingAmount.toFixed(2)).fadeIn(400);
+                });
+            }
+            
+            // Button click event using jQuery
+            $('#evaluateBtn').click(function() {
+                calculateBudget();
+            });
+            
+            // Allow Enter key to trigger calculation
+            $('input').keypress(function(e) {
+                if (e.which === 13) { // Enter key
+                    calculateBudget();
+                }
+            });
+            
+            // Add hover effect to button using jQuery
+            $('#evaluateBtn').hover(
+                function() {
+                    $(this).css('transform', 'scale(1.05)');
+                },
+                function() {
+                    $(this).css('transform', 'scale(1)');
+                }
+            );
+            
+            // Add focus animation to inputs
+            $('input').focus(function() {
+                $(this).css('border-color', '#2563eb');
+            }).blur(function() {
+                $(this).css('border-color', '#ccc');
+            });
+        });
+    </script>
+</body>
+</html>
